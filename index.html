@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="نفس تازه" />
+  <title>نفس تازه | همراه هوشمند ترک سیگار</title>
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Vazirmatn', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tab-btn.active {
+      background-color: #0f766e;
+      color: #ffffff;
+    }
+    .dark .tab-btn.active {
+      background-color: #14b8a6;
+      color: #042f2e;
+    }
+    .breathing-circle {
+      transition: transform 4s ease-in-out, background-color 1s ease;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen pb-24 md:pb-10 transition-colors duration-300">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-brand-700 text-white flex items-center justify-center text-xl shadow-md shadow-brand-700/20">
+          🌿
+        </div>
+        <div>
+          <h1 class="font-extrabold text-lg leading-tight text-slate-900 dark:text-white">نفس تازه</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">همراه روانشناسی ترک سیگار (CBT & 4D)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" title="تغییر تم تاریک/روشن" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-lg transition">
+          🌙
+        </button>
+        <button onclick="openSettingsModal()" class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-teal-300 text-xs font-bold hover:bg-brand-100 dark:hover:bg-brand-900/60 transition flex items-center gap-1.5">
+          <span>⚙️</span>
+          <span class="hidden sm:inline">تنظیمات ترک</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Navigation Tabs -->
+    <nav class="hidden md:flex max-w-5xl mx-auto px-4 pb-2.5 gap-2">
+      <button data-tab="dashboard" class="tab-btn active px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">📊 داشبورد</button>
+      <button data-tab="craving" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🫁 مدیریت وسوسه</button>
+      <button data-tab="habits" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">✅ عادت‌های روزانه</button>
+      <button data-tab="cbt" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🧠 دفترچه CBT</button>
+      <button data-tab="goals" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">🏆 هدف و مدال‌ها</button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5">
+
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel space-y-5">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-teal-700 to-emerald-800 text-white p-6 shadow-xl shadow-teal-900/15">
+        <div class="relative z-10">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+              مسیر آزادی از نیکوتین
+            </span>
+            <span id="quitDateBadge" class="text-xs text-teal-100">شروع: تنظیم نشده</span>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 sm:gap-4 text-center my-3">
+            <div class="bg-white/10 rounded-2xl p-3">
+              <div id="cntDays" class="text-2xl sm:text-4xl font-extrabold">۰</div>
+              <div class="text-[11px] sm:text-xs text-teal-100 mt-1">روز</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-3">
+              <div id="cntHours" class="text-2xl sm:text-4xl font-extrabold">۰</div>
+              <div class="text-[11px] sm:text-xs text-teal-100 mt-1">ساعت</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-3">
+              <div id="cntMinutes" class="text-2xl sm:text-4xl font-extrabold">۰</div>
+              <div class="text-[11px] sm:text-xs text-teal-100 mt-1">دقیقه</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-3">
+              <div id="cntSeconds" class="text-2xl sm:text-4xl font-extrabold">۰</div>
+              <div class="text-[11px] sm:text-xs text-teal-100 mt-1">ثانیه</div>
+            </div>
+          </div>
+
+          <p id="dailyQuote" class="text-xs sm:text-sm text-teal-50/90 mt-4 leading-relaxed text-center italic">
+            «هر نخ سیگاری که نمی‌کشی، یک پیروزی واقعی برای مغز و ریه توست.»
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-2xl">💰</div>
+          <div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">پول پس‌انداز شده (واقعی)</div>
+            <div id="statMoney" class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">۰ تومان</div>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center text-2xl">🚭</div>
+          <div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">سیگارهای نکشیده‌شده</div>
+            <div id="statCigs" class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">۰ نخ</div>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center text-2xl">⏳</div>
+          <div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">زمان اضافه به عمر</div>
+            <div id="statLife" class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">۰ دقیقه</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slip Logger -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-rose-200 dark:border-rose-900/50 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+          <div>
+            <h2 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+              <span>⚠️</span> ثبت لغزش (بدون صفر شدن زحماتت)
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              اگر ناخواسته سیگار کشیدی، دقیقاً تعداد نخ‌ها را ثبت کن تا از پول و تعداد کل کسر شود.
+            </p>
+          </div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 self-start sm:self-center">
+            کل لغزش‌ها: <span id="totalSlipsCount">۰</span> نخ
+          </span>
+        </div>
+
+        <form id="slipForm" class="flex flex-col sm:flex-row gap-2.5">
+          <input id="slipAmount" type="number" min="1" max="100" value="1" required placeholder="تعداد نخ" class="w-full sm:w-28 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
+          <input id="slipReason" type="text" placeholder="محرک یا دلیل (اختیاری، مثلاً استرس کار یا مهمانی)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition shadow-sm">
+            ثبت لغزش
+          </button>
+        </form>
+
+        <div id="slipHistoryContainer" class="mt-3 hidden">
+          <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5">آخرین لغزش‌های ثبت‌شده:</div>
+          <div id="slipHistoryList" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <!-- Health Recovery Timeline -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <h2 class="font-bold text-base text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+          <span>❤️</span> روند بهبودی بدن (بر اساس استاندارد سازمان بهداشت جهانی)
+        </h2>
+        <div id="healthTimeline" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CRAVING MANAGEMENT -->
+    <section id="tab-craving" class="tab-panel hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm text-center">
+        <h2 class="font-bold text-lg text-slate-900 dark:text-white mb-1">تمرین تنفس آرام‌بخش ۴-۷-۸</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">موج وسوسه فقط ۳ تا ۵ دقیقه طول می‌کشد. با این تنفس، سیستم عصبی خود را آرام کن.</p>
+
+        <div class="flex flex-col items-center justify-center my-4">
+          <div id="breathCircle" class="breathing-circle w-44 h-44 rounded-full bg-teal-100 dark:bg-teal-900/40 border-4 border-teal-500 flex flex-col items-center justify-center shadow-lg">
+            <span id="breathPhase" class="text-lg font-extrabold text-teal-800 dark:text-teal-200">آماده؟</span>
+            <span id="breathCount" class="text-3xl font-black text-teal-700 dark:text-teal-300 mt-1">•</span>
+          </div>
+        </div>
+
+        <div class="flex justify-center gap-3 mt-6">
+          <button id="btnStartBreath" onclick="toggleBreathing()" class="px-6 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold transition shadow-md">
+            شروع تمرین
+          </button>
+          <button onclick="resetBreathing()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold transition">
+            بازنشانی
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+          <div class="text-xl mb-1.5">⏱️ ۱. تأخیر بینداز (Delay)</div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">به خودت بگو فقط ۱۰ دقیقه صبر می‌کنم. معمولاً تا آن زمان شدت وسوسه نصف می‌شود.</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+          <div class="text-xl mb-1.5">🫁 ۲. نفس عمیق بکش (Deep Breathe)</div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">دقیقاً همان حس آرامشِ ناشی از کشیدن سیگار از نفس‌های عمیق و آرام می‌آید، نه از دود!</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+          <div class="text-xl mb-1.5">💧 ۳. آب بنوش (Drink Water)</div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">یک لیوان آب خنک را جرعه‌جرعه بنوش. این کار دهان را مشغول کرده و به دفع نیکوتین کمک می‌کند.</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800">
+          <div class="text-xl mb-1.5">🧩 ۴. حواس‌ت را پرت کن (Distract)</div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">جای خود را عوض کن، آدامس بدون قند بجو، ۲ دقیقه پیاده‌روی کن یا با یک دوست تماس بگیر.</p>
+        </div>
+      </div>
+
+      <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <div class="font-bold text-emerald-900 dark:text-emerald-200 text-base">یک وسوسه را شکست دادی؟</div>
+          <div class="text-xs text-emerald-700 dark:text-emerald-400 mt-0.5">تا الان <strong id="cravingsBeatCount">۰</strong> بار بر وسوسه غلبه کرده‌ای!</div>
+        </div>
+        <button onclick="beatCraving()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition whitespace-nowrap">
+          💪 ثبت پیروزی بر وسوسه
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 3: DAILY HABITS -->
+    <section id="tab-habits" class="tab-panel hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="font-bold text-base text-slate-900 dark:text-white">چک‌لیست عادت‌های جایگزین امروز</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" id="todayDateLabel"></p>
+          </div>
+          <div class="text-sm font-extrabold text-brand-700 dark:text-teal-400" id="habitProgressText">۰%</div>
+        </div>
+
+        <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-5">
+          <div id="habitProgressBar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <div id="habitsList" class="space-y-2.5"></div>
+
+        <form id="addHabitForm" class="mt-4 flex gap-2">
+          <input id="newHabitInput" type="text" placeholder="افزودن عادت جدید (مثلاً: نوشیدن دمنوش بعد از ناهار)" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold transition">+</button>
+        </form>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <h3 class="font-bold text-sm text-slate-900 dark:text-white mb-4">نمودار پیشرفت ۷ روز گذشته</h3>
+        <div id="weeklyChart" class="grid grid-cols-7 gap-2 items-end h-36 pt-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CBT JOURNAL -->
+    <section id="tab-cbt" class="tab-panel hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <h2 class="font-bold text-base text-slate-900 dark:text-white mb-1">دفترچه بازسازی فکری (CBT)</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">ثبت محرک، فکر خودکار و جایگزین منطقی باعث کاهش شدید عود در آینده می‌شود.</p>
+
+        <form id="cbtForm" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">محرک چه بود؟</label>
+              <select id="cbtTrigger" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <option value="استرس و فشار کاری">استرس و فشار کاری</option>
+                <option value="عصبانیت یا غم">عصبانیت یا غم</option>
+                <option value="قهوه / چای / بعد غذا">قهوه / چای / بعد غذا</option>
+                <option value="جمع دوستانه / مهمانی">جمع دوستانه / مهمانی</option>
+                <option value="بیکاری و حوصله‌سررفتن">بیکاری و حوصله‌سررفتن</option>
+                <option value="رانندگی یا مسیر روزانه">رانندگی یا مسیر روزانه</option>
+                <option value="سایر">سایر</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">شدت وسوسه (۱ تا ۱۰)</label>
+              <input id="cbtIntensity" type="range" min="1" max="10" value="5" class="w-full accent-brand-700 mt-2" />
+              <div class="flex justify-between text-[10px] text-slate-400">
+                <span>کم (۱)</span>
+                <span id="cbtIntensityVal" class="font-bold text-brand-700 dark:text-teal-400">۵</span>
+                <span>شدید (۱۰)</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">فکر خودکار (چه چیزی به ذهنت آمد؟)</label>
+            <input id="cbtThought" required type="text" placeholder="مثلاً: فقط یکی بکشم آروم میشم..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">پاسخ منطقی و جایگزین</label>
+            <input id="cbtReframe" required type="text" placeholder="مثلاً: استرس من با سیگار حل نمیشه و بعدش فقط عذاب وجدان میگیرم." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+
+          <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold transition shadow-sm">
+            ثبت در دفترچه CBT
+          </button>
+        </form>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <h3 class="font-bold text-sm text-slate-900 dark:text-white mb-3">تحلیل آماری محرک‌های شما</h3>
+        <div id="triggerStats" class="space-y-2 text-xs text-slate-500 dark:text-slate-400"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <h3 class="font-bold text-sm text-slate-900 dark:text-white mb-3">سوابق ثبت‌شده</h3>
+        <div id="cbtList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: GOALS, BADGES & BACKUP -->
+    <section id="tab-goals" class="tab-panel hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h2 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">🎯 هدف مالی شما</h2>
+          <button onclick="openSettingsModal()" class="text-xs text-brand-700 dark:text-teal-400 font-semibold hover:underline">ویرایش هدف</button>
+        </div>
+        <div class="flex justify-between items-baseline mb-2">
+          <span id="goalNameDisplay" class="text-sm font-bold text-slate-800 dark:text-slate-200">خرید هدف جدید</span>
+          <span id="goalPercentDisplay" class="text-sm font-extrabold text-brand-700 dark:text-teal-400">۰%</span>
+        </div>
+        <div class="w-full h-3.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="goalProgressBar" class="h-full bg-gradient-to-l from-emerald-500 to-teal-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <div class="flex justify-between text-xs text-slate-500 dark:text-slate-400 mt-2">
+          <span id="goalSavedLabel">پس‌انداز: ۰ تومان</span>
+          <span id="goalTargetLabel">هدف: ۰ تومان</span>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <h2 class="font-bold text-base text-slate-900 dark:text-white mb-4 flex items-center gap-2">🏆 مدال‌های افتخار</h2>
+        <div id="badgesGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <h2 class="font-bold text-base text-slate-900 dark:text-white mb-1">پشتیبان‌گیری و بازیابی اطلاعات</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">تمام اطلاعات شما در مرورگر ذخیره می‌شود. برای انتقال به گوشی یا کامپیوتر دیگر می‌توانید خروجی JSON بگیرید.</p>
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="exportData()" class="px-4 py-2 rounded-xl bg-slate-800 dark:bg-slate-700 hover:bg-slate-900 text-white text-xs font-bold transition">
+            ⬇️ دانلود فایل پشتیبان (JSON)
+          </button>
+          <label class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition cursor-pointer">
+            ⬆️ بازیابی فایل پشتیبان
+            <input type="file" accept=".json" onchange="importData(event)" class="hidden" />
+          </label>
+          <button onclick="resetAllData()" class="px-4 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 hover:bg-rose-100 text-xs font-bold transition">
+            🗑️ پاکسازی کامل اطلاعات
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 flex justify-around">
+    <button data-tab="dashboard" class="tab-btn active flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px] font-semibold">
+      <span class="text-lg">📊</span>داشبورد
+    </button>
+    <button data-tab="craving" class="tab-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px] font-semibold">
+      <span class="text-lg">🫁</span>وسوسه
+    </button>
+    <button data-tab="habits" class="tab-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px] font-semibold">
+      <span class="text-lg">✅</span>عادت‌ها
+    </button>
+    <button data-tab="cbt" class="tab-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px] font-semibold">
+      <span class="text-lg">🧠</span>CBT
+    </button>
+    <button data-tab="goals" class="tab-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px] font-semibold">
+      <span class="text-lg">🏆</span>مدال‌ها
+    </button>
+  </nav>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-lg text-slate-900 dark:text-white">تنظیمات شخصی ترک</h3>
+        <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">✕</button>
+      </div>
+
+      <form id="settingsForm" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">تاریخ و ساعت آخرین سیگار</label>
+          <input id="setQuitDate" type="datetime-local" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">مصرف روزانه (نخ)</label>
+            <input id="setCigsPerDay" type="number" min="1" max="100" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">قیمت هر نخ (تومان)</label>
+            <input id="setPricePerCig" type="number" min="100" step="100" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">عنوان هدف مالی (مثلاً: گوشی جدید یا سفر)</label>
+          <input id="setGoalName" type="text" placeholder="مثلاً: یک سفر آرامش‌بخش" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">مبلغ هدف مالی (تومان)</label>
+          <input id="setGoalAmount" type="number" min="10000" step="10000" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold transition shadow-md mt-2">
+          ذخیره تنظیمات
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'nafas_taze_pro_v2';
+
+    const DEFAULT_STATE = {
+      theme: 'light',
+      settings: {
+        quitDate: new Date(Date.now() - 2 * 3600 * 1000).toISOString().slice(0, 16),
+        cigsPerDay: 15,
+        pricePerCig: 4500,
+        goalName: 'خرید یک هدیه برای خودم',
+        goalAmount: 2000000
+      },
+      cravingsBeat: 0,
+      slips: [],
+      habits: [
+        { id: 1, text: 'نوشیدن ۸ لیوان آب در طول روز' },
+        { id: 2, text: '۱۰ دقیقه پیاده‌روی یا ورزش سبک' },
+        { id: 3, text: 'انجام یک نوبت تنفس عمیق ۴-۷-۸' },
+        { id: 4, text: 'جایگزین کردن آدامس یا تنقلات سالم هنگام وسوسه' },
+        { id: 5, text: 'یادآوری دلیل اصلی ترک سیگار' }
+      ],
+      habitLogs: {},
+      cbtEntries: []
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) }
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function toFa(num) {
+      return Number(num).toLocaleString('fa-IR');
+    }
+
+    function todayKey() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function applyTheme() {
+      const isDark = state.theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('themeToggle').textContent = isDark ? '☀️' : '🌙';
+    }
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === target));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + target));
+        if (target === 'habits') renderHabits();
+        if (target === 'cbt') renderCBT();
+        if (target === 'goals') renderGoalsAndBadges();
+      });
+    });
+
+    function openSettingsModal() {
+      document.getElementById('setQuitDate').value = state.settings.quitDate;
+      document.getElementById('setCigsPerDay').value = state.settings.cigsPerDay;
+      document.getElementById('setPricePerCig').value = state.settings.pricePerCig;
+      document.getElementById('setGoalName').value = state.settings.goalName;
+      document.getElementById('setGoalAmount').value = state.settings.goalAmount;
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.add('hidden');
+    }
+    document.getElementById('settingsForm').addEventListener('submit', e => {
+      e.preventDefault();
+      state.settings.quitDate = document.getElementById('setQuitDate').value;
+      state.settings.cigsPerDay = Math.max(1, Number(document.getElementById('setCigsPerDay').value));
+      state.settings.pricePerCig = Math.max(100, Number(document.getElementById('setPricePerCig').value));
+      state.settings.goalName = document.getElementById('setGoalName').value.trim() || 'هدف مالی من';
+      state.settings.goalAmount = Math.max(10000, Number(document.getElementById('setGoalAmount').value) || 1000000);
+      saveState();
+      closeSettingsModal();
+      updateDashboard();
+      renderGoalsAndBadges();
+    });
+
+    function getTotalSlipCount() {
+      return (state.slips || []).reduce((sum, s) => sum + Number(s.count || 0), 0);
+    }
+
+    document.getElementById('slipForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const count = Math.max(1, parseInt(document.getElementById('slipAmount').value, 10) || 1);
+      const reason = document.getElementById('slipReason').value.trim() || 'ثبت بدون توضیح';
+      state.slips.unshift({
+        id: Date.now(),
+        count,
+        reason,
+        date: new Date().toLocaleString('fa-IR', { dateStyle: 'short', timeStyle: 'short' })
+      });
+      saveState();
+      document.getElementById('slipAmount').value = 1;
+      document.getElementById('slipReason').value = '';
+      renderSlips();
+      updateDashboard();
+      renderGoalsAndBadges();
+    });
+
+    function deleteSlip(id) {
+      state.slips = state.slips.filter(s => s.id !== id);
+      saveState();
+      renderSlips();
+      updateDashboard();
+      renderGoalsAndBadges();
+    }
+
+    function renderSlips() {
+      const total = getTotalSlipCount();
+      document.getElementById('totalSlipsCount').textContent = toFa(total);
+      const container = document.getElementById('slipHistoryContainer');
+      const list = document.getElementById('slipHistoryList');
+      if (!state.slips.length) {
+        container.classList.add('hidden');
+        return;
+      }
+      container.classList.remove('hidden');
+      list.innerHTML = state.slips.slice(0, 10).map(s => `
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="font-bold text-rose-700 dark:text-rose-300 whitespace-nowrap">${toFa(s.count)} نخ</span>
+            <span class="text-slate-600 dark:text-slate-300 truncate">${s.reason}</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-[10px] text-slate-400">${s.date}</span>
+            <button onclick="deleteSlip(${s.id})" class="text-rose-500 hover:text-rose-700" title="حذف">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function getStats() {
+      const start = new Date(state.settings.quitDate).getTime();
+      const now = Date.now();
+      const elapsedSec = Math.max(0, Math.floor((now - start) / 1000));
+      const elapsedDays = elapsedSec / 86400;
+
+      const grossCigs = elapsedDays * state.settings.cigsPerDay;
+      const slipped = getTotalSlipCount();
+      const netCigs = Math.max(0, Math.floor(grossCigs - slipped));
+      const netMoney = Math.max(0, Math.round((grossCigs - slipped) * state.settings.pricePerCig));
+      const lifeMinutes = netCigs * 11;
+
+      return { elapsedSec, elapsedHours: elapsedSec / 3600, elapsedDays, netCigs, netMoney, lifeMinutes, slipped };
+    }
+
+    const HEALTH_MILESTONES = [
+      { hours: 0.33, title: '۲۰ دقیقه', desc: 'ضربان قلب و فشار خون به سطح طبیعی برمی‌گردد.' },
+      { hours: 12, title: '۱۲ ساعت', desc: 'سطح مونوکسید کربن خون به حالت عادی کاهش می‌یابد.' },
+      { hours: 48, title: '۴۸ ساعت', desc: 'حس بویایی و چشایی شروع به بازسازی و تقویت می‌کند.' },
+      { hours: 72, title: '۷۲ ساعت', desc: 'نیکوتین کاملاً از بدن خارج شده و تنفس راحت‌تر می‌شود.' },
+      { hours: 336, title: '۲ هفته', desc: 'گردش خون و عملکرد ریه‌ها به شکل محسوسی بهبود می‌یابد.' },
+      { hours: 720, title: '۱ ماه', desc: 'سرفه و تنگی نفس کاهش یافته و انرژی بدن افزایش می‌یابد.' }
+    ];
+
+    function updateDashboard() {
+      const st = getStats();
+      const d = Math.floor(st.elapsedSec / 86400);
+      const h = Math.floor((st.elapsedSec % 86400) / 3600);
+      const m = Math.floor((st.elapsedSec % 3600) / 60);
+      const s = st.elapsedSec % 60;
+
+      document.getElementById('cntDays').textContent = toFa(d);
+      document.getElementById('cntHours').textContent = toFa(h);
+      document.getElementById('cntMinutes').textContent = toFa(m);
+      document.getElementById('cntSeconds').textContent = toFa(s);
+
+      const startDateObj = new Date(state.settings.quitDate);
+      document.getElementById('quitDateBadge').textContent = 'شروع: ' + startDateObj.toLocaleString('fa-IR', { dateStyle: 'medium', timeStyle: 'short' });
+
+      document.getElementById('statMoney').textContent = toFa(st.netMoney) + ' تومان';
+      document.getElementById('statCigs').textContent = toFa(st.netCigs) + ' نخ';
+
+      if (st.lifeMinutes < 60) {
+        document.getElementById('statLife').textContent = toFa(st.lifeMinutes) + ' دقیقه';
+      } else {
+        const lh = Math.floor(st.lifeMinutes / 60);
+        const lm = st.lifeMinutes % 60;
+        document.getElementById('statLife').textContent = `${toFa(lh)} ساعت و ${toFa(lm)} دقیقه`;
+      }
+
+      document.getElementById('cravingsBeatCount').textContent = toFa(state.cravingsBeat);
+
+      const tl = document.getElementById('healthTimeline');
+      tl.innerHTML = HEALTH_MILESTONES.map(ms => {
+        const pct = Math.min(100, Math.round((st.elapsedHours / ms.hours) * 100));
+        const done = pct >= 100;
+        return `
+          <div>
+            <div class="flex justify-between items-center text-xs mb-1">
+              <span class="font-bold ${done ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-700 dark:text-slate-200'}">
+                ${done ? '✅' : '⏳'} ${ms.title}
+              </span>
+              <span class="font-bold text-slate-500 dark:text-slate-400">${toFa(pct)}%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full ${done ? 'bg-emerald-500' : 'bg-brand-600'} rounded-full transition-all" style="width:${pct}%"></div>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${ms.desc}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    let breathTimer = null;
+    let breathRunning = false;
+    const PHASES = [
+      { name: 'دم عمیق', sec: 4, scale: 'scale(1.25)' },
+      { name: 'نگه دار', sec: 7, scale: 'scale(1.25)' },
+      { name: 'بازدم آرام', sec: 8, scale: 'scale(0.9)' }
+    ];
+
+    function toggleBreathing() {
+      if (breathRunning) {
+        resetBreathing();
+        return;
+      }
+      breathRunning = true;
+      document.getElementById('btnStartBreath').textContent = 'توقف تمرین';
+      let pIdx = 0;
+      let rem = PHASES[0].sec;
+
+      function tick() {
+        const p = PHASES[pIdx];
+        document.getElementById('breathPhase').textContent = p.name;
+        document.getElementById('breathCount').textContent = toFa(rem);
+        document.getElementById('breathCircle').style.transform = p.scale;
+
+        rem--;
+        if (rem < 0) {
+          pIdx = (pIdx + 1) % PHASES.length;
+          rem = PHASES[pIdx].sec;
+        }
+      }
+      tick();
+      breathTimer = setInterval(tick, 1000);
+    }
+
+    function resetBreathing() {
+      breathRunning = false;
+      clearInterval(breathTimer);
+      document.getElementById('btnStartBreath').textContent = 'شروع تمرین';
+      document.getElementById('breathPhase').textContent = 'آماده؟';
+      document.getElementById('breathCount').textContent = '•';
+      document.getElementById('breathCircle').style.transform = 'scale(1)';
+    }
+
+    function beatCraving() {
+      state.cravingsBeat = (state.cravingsBeat || 0) + 1;
+      saveState();
+      updateDashboard();
+      renderGoalsAndBadges();
+    }
+
+    function renderHabits() {
+      const tk = todayKey();
+      const doneIds = state.habitLogs[tk] || [];
+      document.getElementById('todayDateLabel').textContent = new Date().toLocaleDateString('fa-IR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+      const list = document.getElementById('habitsList');
+      list.innerHTML = state.habits.map(h => {
+        const checked = doneIds.includes(h.id);
+        return `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-xl border ${checked ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900' : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700'} transition">
+            <label class="flex items-center gap-3 flex-1 cursor-pointer">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleHabit(${h.id})" class="w-4 h-4 accent-brand-700 rounded" />
+              <span class="text-sm ${checked ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100 font-medium'}">${h.text}</span>
+            </label>
+            <button onclick="deleteHabit(${h.id})" class="text-xs text-slate-400 hover:text-rose-500 px-1.5" title="حذف">✕</button>
+          </div>
+        `;
+      }).join('');
+
+      const pct = state.habits.length ? Math.round((doneIds.length / state.habits.length) * 100) : 0;
+      document.getElementById('habitProgressText').textContent = toFa(pct) + '%';
+      document.getElementById('habitProgressBar').style.width = pct + '%';
+
+      const chart = document.getElementById('weeklyChart');
+      const days = [];
+      for (let i = 6; i >= 0; i--) {
+        const dt = new Date();
+        dt.setDate(dt.getDate() - i);
+        const key = dt.toISOString().slice(0, 10);
+        const count = (state.habitLogs[key] || []).length;
+        const dpct = state.habits.length ? Math.round((count / state.habits.length) * 100) : 0;
+        const label = dt.toLocaleDateString('fa-IR', { weekday: 'short' });
+        days.push({ label, dpct });
+      }
+      chart.innerHTML = days.map(d => `
+        <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+          <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400">${toFa(d.dpct)}%</span>
+          <div class="w-full max-w-[36px] bg-slate-100 dark:bg-slate-800 rounded-t-lg overflow-hidden h-24 flex items-end">
+            <div class="w-full bg-brand-600 rounded-t-lg transition-all" style="height:${d.dpct}%"></div>
+          </div>
+          <span class="text-[10px] text-slate-500 dark:text-slate-400">${d.label}</span>
+        </div>
+      `).join('');
+    }
+
+    function toggleHabit(id) {
+      const tk = todayKey();
+      const arr = new Set(state.habitLogs[tk] || []);
+      if (arr.has(id)) arr.delete(id); else arr.add(id);
+      state.habitLogs[tk] = Array.from(arr);
+      saveState();
+      renderHabits();
+    }
+
+    function deleteHabit(id) {
+      state.habits = state.habits.filter(h => h.id !== id);
+      saveState();
+      renderHabits();
+    }
+
+    document.getElementById('addHabitForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const text = document.getElementById('newHabitInput').value.trim();
+      if (!text) return;
+      state.habits.push({ id: Date.now(), text });
+      document.getElementById('newHabitInput').value = '';
+      saveState();
+      renderHabits();
+    });
+
+    document.getElementById('cbtIntensity').addEventListener('input', e => {
+      document.getElementById('cbtIntensityVal').textContent = toFa(e.target.value);
+    });
+
+    document.getElementById('cbtForm').addEventListener('submit', e => {
+      e.preventDefault();
+      state.cbtEntries.unshift({
+        id: Date.now(),
+        trigger: document.getElementById('cbtTrigger').value,
+        intensity: Number(document.getElementById('cbtIntensity').value),
+        thought: document.getElementById('cbtThought').value.trim(),
+        reframe: document.getElementById('cbtReframe').value.trim(),
+        date: new Date().toLocaleString('fa-IR', { dateStyle: 'short', timeStyle: 'short' })
+      });
+      saveState();
+      document.getElementById('cbtThought').value = '';
+      document.getElementById('cbtReframe').value = '';
+      renderCBT();
+    });
+
+    function deleteCBT(id) {
+      state.cbtEntries = state.cbtEntries.filter(c => c.id !== id);
+      saveState();
+      renderCBT();
+    }
+
+    function renderCBT() {
+      const statsEl = document.getElementById('triggerStats');
+      if (!state.cbtEntries.length) {
+        statsEl.innerHTML = 'هنوز موردی ثبت نشده است.';
+      } else {
+        const counts = {};
+        state.cbtEntries.forEach(c => counts[c.trigger] = (counts[c.trigger] || 0) + 1);
+        const total = state.cbtEntries.length;
+        statsEl.innerHTML = Object.entries(counts)
+          .sort((a, b) => b[1] - a[1])
+          .map(([name, cnt]) => {
+            const pct = Math.round((cnt / total) * 100);
+            return `
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="font-semibold text-slate-700 dark:text-slate-200">${name}</span>
+                  <span>${toFa(cnt)} بار (${toFa(pct)}%)</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-brand-600 rounded-full" style="width:${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+      }
+
+      const listEl = document.getElementById('cbtList');
+      if (!state.cbtEntries.length) {
+        listEl.innerHTML = '<div class="text-xs text-slate-400">دفترچه شما هنوز خالی است.</div>';
+        return;
+      }
+      listEl.innerHTML = state.cbtEntries.map(c => `
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5 text-xs">
+          <div class="flex justify-between items-center">
+            <span class="px-2 py-0.5 rounded-lg bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-teal-300 font-bold">${c.trigger} • شدت ${toFa(c.intensity)}/۱۰</span>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] text-slate-400">${c.date}</span>
+              <button onclick="deleteCBT(${c.id})" class="text-slate-400 hover:text-rose-500">✕</button>
+            </div>
+          </div>
+          <div><strong class="text-rose-600 dark:text-rose-400">فکر:</strong> ${c.thought}</div>
+          <div><strong class="text-emerald-600 dark:text-emerald-400">پاسخ منطقی:</strong> ${c.reframe}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderGoalsAndBadges() {
+      const st = getStats();
+      const target = state.settings.goalAmount || 1;
+      const pct = Math.min(100, Math.round((st.netMoney / target) * 100));
+
+      document.getElementById('goalNameDisplay').textContent = state.settings.goalName;
+      document.getElementById('goalPercentDisplay').textContent = toFa(pct) + '%';
+      document.getElementById('goalProgressBar').style.width = pct + '%';
+      document.getElementById('goalSavedLabel').textContent = `پس‌انداز: ${toFa(st.netMoney)} تومان`;
+      document.getElementById('goalTargetLabel').textContent = `هدف: ${toFa(target)} تومان`;
+
+      const badges = [
+        { icon: '🌱', title: 'شروع قدرتمند', desc: '۲۴ ساعت پاکی', ok: st.elapsedDays >= 1 },
+        { icon: '🛡️', title: 'عبور از بحران', desc: '۳ روز بدون سیگار', ok: st.elapsedDays >= 3 },
+        { icon: '🔥', title: 'قهرمان هفته', desc: '۷ روز پاکی', ok: st.elapsedDays >= 7 },
+        { icon: '👑', title: 'ماه آزادی', desc: '۳۰ روز پاکی', ok: st.elapsedDays >= 30 },
+        { icon: '💪', title: 'مقاوم', desc: '۵ پیروزی بر وسوسه', ok: state.cravingsBeat >= 5 },
+        { icon: '🧠', title: 'آگاه', desc: '۳ ثبت در دفترچه CBT', ok: state.cbtEntries.length >= 3 },
+        { icon: '💎', title: 'پس‌اندازگر', desc: '۵۰ نخ نکشیده', ok: st.netCigs >= 50 },
+        { icon: '🚀', title: 'صرفه‌جوی بزرگ', desc: '۲۰۰ نخ نکشیده', ok: st.netCigs >= 200 }
+      ];
+
+      document.getElementById('badgesGrid').innerHTML = badges.map(b => `
+        <div class="p-3.5 rounded-2xl border text-center transition ${b.ok ? 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800' : 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 opacity-50 grayscale'}">
+          <div class="text-3xl mb-1">${b.icon}</div>
+          <div class="font-bold text-xs text-slate-800 dark:text-slate-100">${b.title}</div>
+          <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">${b.desc}</div>
+        </div>
+      `).join('');
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nafas_taze_backup_${todayKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          state = { ...structuredClone(DEFAULT_STATE), ...parsed };
+          saveState();
+          applyTheme();
+          updateDashboard();
+          renderSlips();
+          renderHabits();
+          renderCBT();
+          renderGoalsAndBadges();
+          alert('اطلاعات با موفقیت بازیابی شد!');
+        } catch {
+          alert('فایل انتخاب‌شده معتبر نیست.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllData() {
+      if (!confirm('آیا مطمئن هستید که می‌خواهید تمام اطلاعات برنامه پاک شود؟')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(DEFAULT_STATE);
+      applyTheme();
+      updateDashboard();
+      renderSlips();
+      renderHabits();
+      renderCBT();
+      renderGoalsAndBadges();
+    }
+
+    applyTheme();
+    renderSlips();
+    updateDashboard();
+    renderHabits();
+    renderCBT();
+    renderGoalsAndBadges();
+    setInterval(updateDashboard, 1000);
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
